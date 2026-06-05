@@ -25,6 +25,7 @@ const routeMap: Record<string, string> = {
     '/services/demolition': '/es/servicios/demolicion',
     '/services/baseboards': '/es/servicios/zocalos',
     '/services/doors': '/es/servicios/puertas',
+    '/services/painting': '/es/servicios/pintura',
     '/es/servicios': '/services',
     '/es/galeria': '/gallery',
     '/es/nosotros': '/about',
@@ -34,6 +35,7 @@ const routeMap: Record<string, string> = {
     '/es/servicios/demolicion': '/services/demolition',
     '/es/servicios/zocalos': '/services/baseboards',
     '/es/servicios/puertas': '/services/doors',
+    '/es/servicios/pintura': '/services/painting',
     '/privacy-policy': '/es/politica-de-privacidad',
     '/es/politica-de-privacidad': '/privacy-policy',
 };
@@ -247,6 +249,7 @@ const ogImageURL = new URL('/og-image.JPG', siteURL).href;
                     <li><a href={lang === 'en' ? '/services/renovation' : '/es/servicios/renovacion'} class="hover:text-primary transition-colors">{lang === 'es' ? 'Renovación' : 'Renovation'}</a></li>
                     <li><a href={lang === 'en' ? '/services/installation' : '/es/servicios/instalacion'} class="hover:text-primary transition-colors">{lang === 'es' ? 'Instalación' : 'Installation'}</a></li>
                     <li><a href={lang === 'en' ? '/services/demolition' : '/es/servicios/demolicion'} class="hover:text-primary transition-colors">{lang === 'es' ? 'Demolición' : 'Demolition'}</a></li>
+                    <li><a href={lang === 'en' ? '/services/painting' : '/es/servicios/pintura'} class="hover:text-primary transition-colors">{lang === 'es' ? 'Pintura' : 'Painting'}</a></li>
                     <li><a href={servicesLink} class="font-semibold text-primary hover:underline">{lang === 'es' ? 'Ver todos' : 'View all'}</a></li>
                 </ul>
             </div>
