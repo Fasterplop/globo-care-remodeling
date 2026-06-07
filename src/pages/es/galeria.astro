@@ -43,9 +43,17 @@ import imgPiso11 from '../../assets/pisos/piso11.jpg';
 import imgPiso12 from '../../assets/pisos/piso12.jpg';
 import imgPiso13 from '../../assets/pisos/piso13.jpg';
 
+// Pintura
+import imgPintura1 from '../../assets/pintura/pintura1.jpg';
+import imgPintura2 from '../../assets/pintura/pintura2.jpg';
+import imgPintura3 from '../../assets/pintura/pintura3.jpeg';
+import imgPintura4 from '../../assets/pintura/pintura4.jpeg';
+import imgPintura5 from '../../assets/pintura/pintura5.jpeg';
+import imgPintura6 from '../../assets/pintura/pintura6.jpeg';
+
 // Datos de la página
 const title = "Galería de Proyectos de Remodelación en Florida | Globo Care Remodeling";
-const description = "Explore nuestras transformaciones reales. Galería de remodelación de baños, pisos y demolición profesional en Florida.";
+const description = "Explore nuestras transformaciones reales. Galería de remodelación de baños, pisos, pintura y demolición profesional en Florida.";
 
 // Lógica de Contacto (Reemplaza WhatsApp)
 const contactLink = "/es/contacto";
@@ -99,6 +107,14 @@ const projects = [
   { id: 411, category: 'pisos', title: 'Piso de Dormitorio', img: imgPiso11, alt: 'Suelo confortable para habitación' },
   { id: 412, category: 'pisos', title: 'Detalle de Zócalos', img: imgPiso12, alt: 'Acabado de piso y rodapiés' },
   { id: 413, category: 'pisos', title: 'Acabado Pulido', img: imgPiso13, alt: 'Terminación de alto brillo' },
+
+  // --- PINTURA ---
+  { id: 501, category: 'pintura', title: 'Pintura Profesional', img: imgPintura1, alt: 'Servicio de pintura profesional' },
+  { id: 502, category: 'pintura', title: 'Pintura Exterior/Interior', img: imgPintura2, alt: 'Pintura de exteriores e interiores' },
+  { id: 503, category: 'pintura', title: 'Acabados Detallados', img: imgPintura3, alt: 'Acabado de pintura detallado' },
+  { id: 504, category: 'pintura', title: 'Renovación de Paredes', img: imgPintura4, alt: 'Renovación y pintura de paredes' },
+  { id: 505, category: 'pintura', title: 'Transformación de Espacios', img: imgPintura5, alt: 'Transformación de casa con pintura de exteriores' },
+  { id: 506, category: 'pintura', title: 'Pintura de Alta Calidad', img: imgPintura6, alt: 'Trabajo de pintura de alta calidad' },
 ];
 
 const categories = [
@@ -106,6 +122,7 @@ const categories = [
   { id: 'banos', label: 'Baños y Cocinas' },
   { id: 'pisos', label: 'Pisos' },
   { id: 'paredes', label: 'Paredes y Acabados' },
+  { id: 'pintura', label: 'Pintura' },
   { id: 'demolicion', label: 'Demolición' },
 ];
 ---
@@ -147,7 +164,7 @@ const categories = [
     </div>
   </section>
 
-  {/* --- 2. BARRA DE FILTROS (Movida aquí para mantener funcionalidad) --- */}
+  {/* --- 2. BARRA DE FILTROS --- */}
   <section class="bg-neutral-light py-10 border-b border-gray-100 sticky top-20 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="flex flex-wrap justify-center gap-3" id="portfolio-filters">
@@ -166,7 +183,7 @@ const categories = [
     </div>
   </section>
 
-  {/* --- 3. GRID DE GALERÍA (Contenido Original) --- */}
+  {/* --- 3. GRID DE GALERÍA --- */}
   <section class="bg-white py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -175,7 +192,9 @@ const categories = [
           <div 
             class="group relative overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer project-item bg-gray-100 aspect-[4/3]"
             data-category={project.category}
-            onclick={`openLightbox('${project.img.src}', '${project.title}')`}
+            data-src={project.img.src}
+            data-title={project.title}
+            onclick="openLightbox(this)"
           >
             <Image 
               src={project.img} 
@@ -200,21 +219,41 @@ const categories = [
         ))}
       </div>
 
-      <div id="no-results" class="hidden text-center py-20">
-        <p class="text-gray-500 text-lg">No hay proyectos en esta categoría por el momento.</p>
-      </div>
+     
 
     </div>
   </section>
 
-  {/* --- 4. LIGHTBOX (Contenido Original) --- */}
+  {/* --- 4. LIGHTBOX --- */}
   <div id="lightbox" class="fixed inset-0 z-[60] bg-neutral-deep/95 hidden backdrop-blur-sm transition-opacity duration-300 opacity-0" aria-hidden="true">
+    
+    {/* Botón Cerrar */}
     <button 
       onclick="closeLightbox()" 
       class="absolute top-4 right-4 z-[70] p-2 bg-black/40 hover:bg-primary text-white rounded-full transition-colors focus:outline-none"
     >
       <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    {/* Botón Anterior */}
+    <button 
+      onclick="prevImage(event)" 
+      class="absolute left-4 top-1/2 -translate-y-1/2 z-[70] p-3 bg-black/40 hover:bg-primary text-white rounded-full transition-colors focus:outline-none hidden sm:block"
+    >
+      <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    {/* Botón Siguiente */}
+    <button 
+      onclick="nextImage(event)" 
+      class="absolute right-4 top-1/2 -translate-y-1/2 z-[70] p-3 bg-black/40 hover:bg-primary text-white rounded-full transition-colors focus:outline-none hidden sm:block"
+    >
+      <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
       </svg>
     </button>
 
@@ -231,7 +270,7 @@ const categories = [
     </div>
   </div>
 
-  {/* --- 5. CTA FINAL (Redirigido a Contacto) --- */}
+  {/* --- 5. CTA FINAL --- */}
   <section class="bg-neutral-light py-20 border-t border-gray-200">
     <div class="max-w-4xl mx-auto px-4 text-center">
       <h2 class="font-heading text-3xl md:text-4xl font-bold mb-6 text-neutral-deep">
@@ -282,23 +321,58 @@ const categories = [
         }
       });
       
-      noResults.classList.toggle('hidden', hasVisible);
+      noResults.classList.toggle('hidden', !hasVisible);
     });
   });
 
-  // --- Lightbox ---
+  // --- Lógica del Lightbox y Navegación ---
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
+  
+  let currentImages = [];
+  let currentIndex = 0;
 
-  window.openLightbox = (src, title) => {
-    lightboxImg.src = src;
-    lightboxCaption.textContent = title;
+  window.openLightbox = (element) => {
+    // Obtenemos solo las imágenes visibles actualmente para poder navegar entre ellas
+    const visibleItems = Array.from(document.querySelectorAll('.project-item:not(.hidden)'));
+    
+    // Mapeamos los datos
+    currentImages = visibleItems.map(item => ({
+      src: item.getAttribute('data-src'),
+      title: item.getAttribute('data-title')
+    }));
+    
+    // Buscamos el índice de la foto clickeada
+    currentIndex = visibleItems.indexOf(element);
+    updateLightboxContent();
+    
     lightbox.classList.remove('hidden');
     requestAnimationFrame(() => {
         lightbox.classList.remove('opacity-0');
     });
     document.body.style.overflow = 'hidden';
+  };
+
+  window.updateLightboxContent = () => {
+    lightboxImg.src = currentImages[currentIndex].src;
+    lightboxCaption.textContent = currentImages[currentIndex].title;
+  };
+
+  window.nextImage = (e) => {
+    if (e) e.stopPropagation();
+    if (currentImages.length > 0) {
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateLightboxContent();
+    }
+  };
+
+  window.prevImage = (e) => {
+    if (e) e.stopPropagation();
+    if (currentImages.length > 0) {
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateLightboxContent();
+    }
   };
 
   window.closeLightbox = () => {
@@ -310,9 +384,36 @@ const categories = [
     }, 300);
   };
 
+  // --- Controles de Teclado ---
   document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('hidden')) return;
     if (e.key === 'Escape') window.closeLightbox();
+    if (e.key === 'ArrowRight') window.nextImage();
+    if (e.key === 'ArrowLeft') window.prevImage();
   });
+
+  // --- Controles Táctiles (Swipe en Teléfonos) ---
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  lightbox.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, { passive: true });
+
+  function handleSwipe() {
+    const swipeThreshold = 50; // Mínima distancia para considerar que fue un 'swipe'
+    if (touchEndX < touchStartX - swipeThreshold) {
+      window.nextImage(); // Deslizar izquierda = Siguiente
+    }
+    if (touchEndX > touchStartX + swipeThreshold) {
+      window.prevImage(); // Deslizar derecha = Anterior
+    }
+  }
 
   const style = document.createElement('style');
   style.textContent = `
