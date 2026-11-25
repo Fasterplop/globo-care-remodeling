@@ -10,8 +10,8 @@ export const ui = {
   en: {
     'nav.home': 'Home',
     'nav.services': 'Services',
-    'nav.gallery': 'Gallery',
-    'nav.about': 'About Us',
+    'nav.demos': 'Demos',
+    'nav.about': 'About',
     'nav.contact': 'Contact',
     'cta.estimate': 'Get Free Estimate',
     'footer.rights': 'All rights reserved.',
@@ -25,7 +25,7 @@ export const ui = {
   es: {
     'nav.home': 'Inicio',
     'nav.services': 'Servicios',
-    'nav.gallery': 'Galería',
+    'nav.demos': 'Demos',
     'nav.about': 'Nosotros',
     'nav.contact': 'Contacto',
     'cta.estimate': 'Pedir Estimado Gratis',

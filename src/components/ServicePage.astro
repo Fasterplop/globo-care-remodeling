@@ -1,0 +1,170 @@
+---
+// src/components/ServicePage.astro
+// Shared template for the 7 service pages, in English and Spanish.
+import Layout from '../layouts/Layout.astro';
+import PhotoGallery from './PhotoGallery.astro';
+import { Image } from 'astro:assets';
+import { services, servicePath, links, type Lang } from '../i18n/routes';
+import { serviceContent } from '../data/services';
+
+interface Props {
+  serviceKey: string;
+  lang: Lang;
+}
+
+const { serviceKey, lang } = Astro.props;
+const route = services.find((s) => s.key === serviceKey)!;
+const c = serviceContent[serviceKey];
+
+const contactLink = links.contact[lang];
+const heroWidths = [800, 1600].filter((w) => w <= c.hero.width);
+
+const others = services
+  .filter((s) => s.key !== serviceKey)
+  .map((s) => ({ href: servicePath(s, lang), name: s.name[lang], img: serviceContent[s.key].hero }));
+
+const t = lang === 'es'
+  ? {
+      eyebrow: 'Nuestros Servicios',
+      cta: 'Solicitar Estimado Gratis',
+      work: 'Ver Nuestro Trabajo',
+      whatWeDo: 'Lo Que Hacemos',
+      ourWork: 'Nuestro Trabajo',
+      ourWorkSub: 'Proyectos reales de nuestro equipo en el suroeste de Florida. Toque una foto para ampliarla.',
+      howWeWork: 'Cómo Trabajamos',
+      steps: [
+        ['Estimado Gratis', 'Visitamos, medimos y escuchamos lo que necesita.'],
+        ['Cotización Clara', 'Precio y plazos por escrito, sin sorpresas.'],
+        ['Ejecución Limpia', 'Espacios protegidos, orden durante la obra y una revisión final con usted.'],
+      ],
+      more: 'Más Servicios',
+      ctaTitle: 'Hablemos de Su Proyecto',
+      ctaText: 'Cuéntenos qué tiene en mente y reciba un estimado gratis y sin compromiso.',
+      call: 'Llamar al (941) 896-1852',
+    }
+  : {
+      eyebrow: 'Our Services',
+      cta: 'Get a Free Estimate',
+      work: 'See Our Work',
+      whatWeDo: 'What We Do',
+      ourWork: 'Our Work',
+      ourWorkSub: 'Real projects by our team in Southwest Florida. Tap any photo to enlarge it.',
+      howWeWork: 'How We Work',
+      steps: [
+        ['Free Estimate', 'We visit, measure and listen to what you need.'],
+        ['Clear Quote', 'A written price and timeline, with no surprises.'],
+        ['Clean Execution', 'Protected spaces, a tidy job site and a final walkthrough with you.'],
+      ],
+      more: 'More Services',
+      ctaTitle: "Let's Talk About Your Project",
+      ctaText: 'Tell us what you have in mind and get a free, no-obligation estimate.',
+      call: 'Call (941) 896-1852',
+    };
+
+const galleryTitle = c.galleryTitle?.[lang] ?? t.ourWork;
+const gallerySubtitle = c.gallerySubtitle?.[lang] ?? t.ourWorkSub;
+const workCta = c.workCta?.[lang] ?? t.work;
+---
+
+<Layout title={route.name[lang]} description={c.metaDescription[lang]}>
+
+  {/* --- HERO --- */}
+  <section class="relative bg-neutral-deep text-white overflow-hidden">
+    <Image src={c.hero} alt="" widths={heroWidths} sizes="100vw" loading="eager" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+    <div class="absolute inset-0 bg-gradient-to-r from-neutral-deep via-neutral-deep/70 to-transparent"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div class="max-w-2xl">
+        <p class="flex items-center gap-3 text-primary font-bold uppercase tracking-[0.2em] text-xs sm:text-sm mb-5">
+          <span class="w-8 h-0.5 bg-primary"></span>{t.eyebrow}
+        </p>
+        <h1 class="font-heading text-4xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6">
+          {c.title[lang]}<br />
+          <span class="text-primary">{c.highlight[lang]}</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-10">{c.intro[lang]}</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={contactLink} class="bg-primary hover:bg-primary-dark text-black px-8 py-4 rounded-md font-bold text-lg transition-colors text-center">{t.cta}</a>
+          <a href="#work" class="border-2 border-white hover:bg-white hover:text-neutral-deep text-white px-8 py-4 rounded-md font-bold text-lg transition-colors text-center">{workCta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* --- WHAT WE DO --- */}
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-neutral-deep mb-4">{t.whatWeDo}</h2>
+        <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {c.features.map((feature) => (
+          <div class="bg-neutral-light rounded-xl p-7 border-t-4 border-primary">
+            <h3 class="flex items-start gap-3 font-heading text-xl font-bold text-neutral-deep mb-3">
+              <svg class="w-6 h-6 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              {feature.title[lang]}
+            </h3>
+            <p class="text-gray-600 leading-relaxed pl-9">{feature.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* --- PHOTOS (moved here from the old gallery) --- */}
+  <section id="work" class="py-20 bg-neutral-light border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-neutral-deep mb-4">{galleryTitle}</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">{gallerySubtitle}</p>
+      </div>
+      <PhotoGallery photos={c.photos} lang={lang} />
+    </div>
+  </section>
+
+  {/* --- HOW WE WORK --- */}
+  <section class="py-20 bg-neutral-deep text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-center mb-14">{t.howWeWork}</h2>
+      <ol class="grid md:grid-cols-3 gap-10">
+        {t.steps.map(([title, text], i) => (
+          <li class="text-center">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full border-2 border-primary text-primary font-bold text-2xl mb-5">{i + 1}</span>
+            <h3 class="font-heading text-xl font-bold mb-2">{title}</h3>
+            <p class="text-gray-400 max-w-xs mx-auto">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {/* --- OTHER SERVICES --- */}
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-xl font-bold text-gray-400 uppercase tracking-widest text-center mb-10">{t.more}</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {others.map((o) => (
+          <a href={o.href} class="group block rounded-xl overflow-hidden bg-neutral-light hover:shadow-lg transition-shadow">
+            <div class="aspect-[4/3] overflow-hidden">
+              <Image src={o.img} alt="" width={320} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <p class="p-3 font-bold text-sm text-neutral-deep group-hover:text-primary transition-colors">{o.name}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* --- CTA --- */}
+  <section class="py-20 bg-primary">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-neutral-950 mb-4">{t.ctaTitle}</h2>
+      <p class="text-lg text-neutral-900/80 mb-10">{t.ctaText}</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={contactLink} class="bg-brand-black hover:bg-black text-white px-8 py-4 rounded-md font-bold text-lg transition-colors">{t.cta}</a>
+        <a href="tel:+19418961852" class="border-2 border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white px-8 py-4 rounded-md font-bold text-lg transition-colors">{t.call}</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

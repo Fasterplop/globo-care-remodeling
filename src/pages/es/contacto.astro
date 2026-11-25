@@ -1,14 +1,15 @@
 ---
 // src/pages/es/contacto.astro
 import Layout from '../../layouts/Layout.astro';
+import { services } from '../../i18n/routes';
 
-const title = "Contacto | Globo Care Remodeling Florida";
+const title = "Contacto";
 const description = "¿Listo para transformar tu hogar? Contáctanos hoy mismo para solicitar tu estimado gratis en Sarasota, Bradenton, Tampa y alrededores.";
 
 // Datos de contacto
 const whatsappLink = "https://wa.me/19418961852";
 const phoneLink = "tel:+19418961852";
-const emailLink = "mailto:info@globocareremodeling.net";
+const emailLink = "mailto:info@signaturehomeinnovations.com";
 ---
 
 <Layout title={title} description={description}>
@@ -96,11 +97,9 @@ const emailLink = "mailto:info@globocareremodeling.net";
               <div class="space-y-2">
                 <label for="service" class="block text-sm font-bold text-gray-700">Interesado en...</label>
                 <select id="service" name="service" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white">
-                  <option value="Zócalos">Zócalos</option>       {/* Traducción de Baseboards */}
-                  <option value="Puertas">Puertas</option>       {/* Traducción de Doors */}
-                  <option value="Instalación de Pisos">Instalación de Pisos</option>
+                  {services.map((s) => <option value={s.name.es}>{s.name.es}</option>)}
+                  <option value="Renovaciones Residenciales">Renovaciones Residenciales</option>
                   <option value="Demolición">Demolición</option>
-                  <option value="Baños/Cocinas">Baños/Cocinas</option>
                   <option value="Otro">Otro</option>
                 </select>
               </div>
@@ -158,7 +157,17 @@ const emailLink = "mailto:info@globocareremodeling.net";
                       </div>
                       <div>
                         <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Email</span>
-                        <a href={emailLink} class="text-lg font-medium hover:text-primary transition-colors">info@globocareremodeling.net</a>
+                        <a href={emailLink} class="text-lg font-medium hover:text-primary transition-colors break-all">info@signaturehomeinnovations.com</a>
+                      </div>
+                  </div>
+
+                  <div class="flex items-start gap-4 text-slate-700 group">
+                      <div class="p-3 bg-neutral-light rounded-full text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                      </div>
+                      <div>
+                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Oficina</span>
+                        <span class="text-lg font-medium">1608 Suponic Ave, Sarasota, FL 34243</span>
                       </div>
                   </div>
                 

@@ -20,12 +20,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Asegura que la petición venga de tu propio sitio
   const origin = request.headers.get("origin");
   const allowedOrigins = [
-    "https://globocareremodeling.net",
+    "https://signaturehomeinnovations.com",
+    "https://www.signaturehomeinnovations.com",
+    "https://globocareremodeling.net", // dominio anterior, mientras dure la transición
     "https://www.globocareremodeling.net",
     "http://localhost:4321" // Para pruebas locales
   ];
-  
-  if (origin && !allowedOrigins.some(o => origin.startsWith(o))) {
+
+  // Coincidencia exacta: con startsWith, "https://signaturehomeinnovations.com.otro-sitio.com" pasaría el filtro
+  if (origin && !allowedOrigins.includes(origin)) {
     return new Response(JSON.stringify({ message: "Origin not authorized" }), { status: 403 });
   }
 
@@ -70,8 +73,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   try {
     const send = await resend.emails.send({
-      from: 'Globo Care Web <noreply@globocareremodeling.net>',
-      to: ['info@globocareremodeling.net'],
+      from: 'Signature Home Innovations Web <noreply@globocareremodeling.net>',
+      to: ['info@signaturehomeinnovations.com'],
       replyTo: email as string, // Permite responder directo al cliente
       subject: `Nuevo Lead: ${name} - ${service}`,
       html: `
@@ -96,7 +99,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
           <p style="white-space: pre-wrap; background-color: #fff; padding: 15px; border: 1px solid #e5e7eb; border-radius: 5px;">${message}</p>
           
           <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eee;" />
-          <p style="font-size: 12px; color: #888;">Este mensaje fue enviado desde el formulario seguro de globocareremodeling.net</p>
+          <p style="font-size: 12px; color: #888;">Este mensaje fue enviado desde el formulario seguro del sitio web de Signature Home Innovations</p>
         </div>
       `,
     });

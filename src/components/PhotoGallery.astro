@@ -1,0 +1,124 @@
+---
+// src/components/PhotoGallery.astro
+// Photo grid with a full-screen viewer (keyboard arrows, Esc and swipe).
+import { Image, getImage } from 'astro:assets';
+import type { Photo } from '../data/services';
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+  photos: Photo[];
+  lang: Lang;
+}
+
+const { photos, lang } = Astro.props;
+
+const items = await Promise.all(
+  photos.map(async (photo) => {
+    const large = await getImage({ src: photo.img, width: Math.min(1600, photo.img.width), format: 'webp' });
+    const widths = [400, 800].filter((w) => w <= photo.img.width);
+    return { img: photo.img, title: photo.title[lang], large: large.src, widths: widths.length ? widths : [photo.img.width] };
+  })
+);
+
+const t = lang === 'es'
+  ? { enlarge: 'Ampliar foto', close: 'Cerrar', prev: 'Foto anterior', next: 'Foto siguiente', viewer: 'Visor de fotos' }
+  : { enlarge: 'Enlarge photo', close: 'Close', prev: 'Previous photo', next: 'Next photo', viewer: 'Photo viewer' };
+---
+
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6" data-gallery>
+  {items.map((item, i) => (
+    <button
+      type="button"
+      class="group relative overflow-hidden rounded-xl bg-gray-100 aspect-[4/3] shadow-sm hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/60"
+      data-index={i}
+      data-src={item.large}
+      data-title={item.title}
+      aria-label={`${t.enlarge}: ${item.title}`}
+    >
+      <Image
+        src={item.img}
+        alt={item.title}
+        widths={item.widths}
+        sizes="(min-width: 1024px) 400px, 50vw"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 pb-3 pt-10 sm:px-5 sm:pb-4 text-left text-white font-bold text-xs sm:text-base leading-snug">
+        {item.title}
+      </span>
+    </button>
+  ))}
+</div>
+
+<div class="fixed inset-0 z-[70] hidden bg-neutral-deep/95 opacity-0 transition-opacity duration-300" data-lightbox role="dialog" aria-modal="true" aria-label={t.viewer}>
+  <button type="button" data-close class="absolute top-4 right-4 z-10 p-2 bg-black/40 hover:bg-primary text-white rounded-full transition-colors" aria-label={t.close}>
+    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+  </button>
+  <button type="button" data-prev class="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 bg-black/40 hover:bg-primary text-white rounded-full transition-colors hidden sm:block" aria-label={t.prev}>
+    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+  </button>
+  <button type="button" data-next class="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 bg-black/40 hover:bg-primary text-white rounded-full transition-colors hidden sm:block" aria-label={t.next}>
+    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+  </button>
+  <div class="flex items-center justify-center h-full w-full p-4 sm:p-12" data-backdrop>
+    <img data-image src="" alt="" class="max-h-[82vh] max-w-full w-auto h-auto object-contain rounded-md shadow-2xl select-none" />
+    <p data-caption class="absolute bottom-6 inset-x-0 text-center text-white text-lg font-medium px-4 pointer-events-none"></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const lightbox = gallery.nextElementSibling as HTMLElement;
+    const image = lightbox.querySelector<HTMLImageElement>('[data-image]')!;
+    const caption = lightbox.querySelector<HTMLElement>('[data-caption]')!;
+    const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('button[data-src]'));
+    let index = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      index = (i + thumbs.length) % thumbs.length;
+      image.src = thumbs[index].dataset.src!;
+      image.alt = thumbs[index].dataset.title!;
+      caption.textContent = thumbs[index].dataset.title!;
+    };
+    const open = (i: number) => {
+      lastFocus = document.activeElement as HTMLElement;
+      show(i);
+      lightbox.classList.remove('hidden');
+      requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
+      document.documentElement.style.overflow = 'hidden';
+      lightbox.querySelector<HTMLButtonElement>('[data-close]')!.focus();
+    };
+    const close = () => {
+      lightbox.classList.add('opacity-0');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        image.src = '';
+        document.documentElement.style.overflow = '';
+        lastFocus?.focus();
+      }, 300);
+    };
+    const isOpen = () => !lightbox.classList.contains('hidden');
+
+    thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => open(i)));
+    lightbox.querySelector('[data-close]')!.addEventListener('click', close);
+    lightbox.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
+    lightbox.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
+    lightbox.querySelector('[data-backdrop]')!.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  });
+</script>

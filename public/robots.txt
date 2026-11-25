@@ -7,4 +7,4 @@ Allow: /
 Disallow: /api/
 
 # Enlace al Sitemap generado automáticamente por @astrojs/sitemap
-Sitemap: https://globocareremodeling.net/sitemap-index.xml
+Sitemap: https://signaturehomeinnovations.com/sitemap-index.xml

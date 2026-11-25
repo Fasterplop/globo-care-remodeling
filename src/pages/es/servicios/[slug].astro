@@ -1,0 +1,13 @@
+---
+// src/pages/es/servicios/[slug].astro — páginas de servicios en español
+import ServicePage from '../../../components/ServicePage.astro';
+import { services } from '../../../i18n/routes';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug.es }, props: { serviceKey: s.key } }));
+}
+
+const { serviceKey } = Astro.props;
+---
+
+<ServicePage serviceKey={serviceKey} lang="es" />

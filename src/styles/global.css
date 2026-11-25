@@ -1,31 +1,39 @@
 /* src/styles/global.css */
 @import "tailwindcss";
-/* src/styles/global.css */
-@import "tailwindcss";
 
 @theme {
-  /* Paleta de Colores Globo Care (Actualizada) */
-  --color-primary: #FF9500;       /* Nuevo Naranja solicitado */
-  --color-primary-dark: #e68600;  /* Versión más oscura para Hover */
-  
-  --color-neutral-deep: #1A202C;  /* Se mantiene (Gris Oscuro) */
-  --color-neutral-light: #F7FAFC; /* Se mantiene (Off-white) */
-  
+  /* Signature Home Innovations palette */
+  --color-primary: #FE8602;       /* Exact orange of the logo */
+  --color-primary-dark: #E57600;  /* Hover */
+  --color-brand-black: #0E0E0E;   /* Header top bar (logo's dark version) */
+
+  --color-neutral-deep: #1A202C;  /* Dark slate (hero / footer) */
+  --color-neutral-light: #F7FAFC; /* Off-white */
+
   --color-status-success: #38A169;
-  
+
   /* Tipografía Unificada: Open Sans */
   --font-sans: 'Open Sans', sans-serif;
   --font-heading: 'Open Sans', sans-serif;
 }
 
+/* Hide the scrollbar of the sideways-scrolling services bar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Estilos base globales */
 html {
-  overflow-x: hidden;
+  /* clip (not hidden) so the sticky header keeps working */
+  overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: 9rem;
 }
 
 body {
-  @apply h-full w-full;
-  overflow-x: hidden;
+  @apply w-full;
+  overflow-x: clip;
 }
-

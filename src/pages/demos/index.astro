@@ -1,5 +1,5 @@
 ---
-// src/pages/services/index.astro
+// src/pages/demos/index.astro
 import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import remodelingImg from '../../assets/Remodeling.jpg';
@@ -14,7 +14,7 @@ const contactLink = "/contact";
 ---
 
 <Layout 
-  title="Our Services | Globo Care Remodeling" 
+  title="Demos" 
   description="Comprehensive solutions in remodeling, flooring installation, painting, and controlled demolition in Florida.">
   
   <section class="relative bg-neutral-deep text-white py-12 border-b border-white/5 overflow-hidden">
@@ -57,16 +57,16 @@ const contactLink = "/contact";
         <article class="md:col-span-2 group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col h-full transform hover:-translate-y-2">
           <div class="h-64 overflow-hidden relative shrink-0">
             <div class="absolute inset-0 bg-neutral-deep/20 group-hover:bg-transparent transition-colors z-10"></div>
-            <Image src={remodelingImg} alt="Full Renovation" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" width={800} />
+            <Image src={remodelingImg} alt="Residential Renovations" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" width={800} />
           </div>
           <div class="p-8 flex-1 flex flex-col border-b-4 border-transparent group-hover:border-primary transition-colors">
-            <h3 class="font-heading text-2xl font-bold text-neutral-deep mb-3">Full Renovation</h3>
+            <h3 class="font-heading text-2xl font-bold text-neutral-deep mb-3">Residential Renovations</h3>
             <p class="text-gray-600 mb-6 flex-1">We transform bathrooms and interior spaces with modern designs. Specialists in optimization and luxury finishes.</p>
             <ul class="text-sm text-gray-500 mb-8 space-y-2">
               <li class="flex items-center gap-2">✓ Master Bathroom Design</li>
               <li class="flex items-center gap-2">✓ Custom Cabinetry</li>
             </ul>
-            <a href="/services/renovation" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Renovation <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
+            <a href="/demos/residential-renovations" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Residential Renovations <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
           </div>
         </article>
 
@@ -83,7 +83,7 @@ const contactLink = "/contact";
               <li class="flex items-center gap-2">✓ 3D Walls & Flooring</li>
               <li class="flex items-center gap-2">✓ Backsplash</li>
             </ul>
-            <a href="/services/installation" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Installation <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
+            <a href="/demos/installation" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Installation <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
           </div>
         </article>
 
@@ -100,7 +100,7 @@ const contactLink = "/contact";
               <li class="flex items-center gap-2">✓ Dust Protection</li>
               <li class="flex items-center gap-2">✓ Debris Removal</li>
             </ul>
-            <a href="/services/demolition" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Demolition <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
+            <a href="/demos/demolition" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Demolition <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
           </div>
         </article>
 
@@ -117,7 +117,7 @@ const contactLink = "/contact";
               <li class="flex items-center gap-2">✓ Precision Cutting</li>
               <li class="flex items-center gap-2">✓ Seamless Finish</li>
             </ul>
-            <a href="/services/baseboards" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Baseboards <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
+            <a href="/demos/baseboards" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Baseboards <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
           </div>
         </article>
 
@@ -134,7 +134,7 @@ const contactLink = "/contact";
               <li class="flex items-center gap-2">✓ Interior & Exterior</li>
               <li class="flex items-center gap-2">✓ Perfect Alignment</li>
             </ul>
-            <a href="/services/doors" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Doors <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
+            <a href="/demos/doors" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Doors <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
           </div>
         </article>
 
@@ -151,7 +151,7 @@ const contactLink = "/contact";
               <li class="flex items-center gap-2">✓ Interior & Exterior</li>
               <li class="flex items-center gap-2">✓ Premium Finishes</li>
             </ul>
-            <a href="/services/painting" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Painting <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
+            <a href="/demos/painting" class="inline-flex items-center font-bold text-primary group-hover:text-primary-dark transition-colors mt-auto">Explore Painting <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></a>
           </div>
         </article>
 
