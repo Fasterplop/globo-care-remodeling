@@ -5,7 +5,9 @@
   /* Signature Home Innovations palette */
   --color-primary: #FE8602;       /* Exact orange of the logo */
   --color-primary-dark: #E57600;  /* Hover */
-  --color-brand-black: #0E0E0E;   /* Header top bar (logo's dark version) */
+  --color-brand-black: #0E0E0E;   /* Logo's dark version (dark buttons) */
+  --color-graphite-900: #161B25;  /* Header top bar and mobile menu */
+  --color-graphite-800: #1C222D;  /* Header services bar */
 
   --color-neutral-deep: #1A202C;  /* Dark slate (hero / footer) */
   --color-neutral-light: #F7FAFC; /* Off-white */

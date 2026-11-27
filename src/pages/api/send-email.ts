@@ -73,7 +73,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   try {
     const send = await resend.emails.send({
-      from: 'Signature Home Innovations Web <noreply@globocareremodeling.net>',
+      from: 'Signature Home Innovations Web <noreply@signaturehomeinnovations.com>',
       to: ['info@signaturehomeinnovations.com'],
       replyTo: email as string, // Permite responder directo al cliente
       subject: `Nuevo Lead: ${name} - ${service}`,

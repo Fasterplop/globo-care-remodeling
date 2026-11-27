@@ -40,9 +40,11 @@ const navPages = [
 	{ href: aboutLink, label: t('nav.about'), active: isActive(currentPath, aboutLink) },
 	{ href: contactLink, label: t('nav.contact'), active: isActive(currentPath, contactLink) },
 ];
-const demosActive = isActive(currentPath, demosLink);
-
-const barLink = 'relative flex items-center h-full shrink-0 whitespace-nowrap text-[13px] md:text-sm xl:text-[15px] font-bold text-neutral-950 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-neutral-950 after:origin-left after:scale-x-0 after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100';
+// Services bar links: uppercase with the logo's letter spacing. Hover (and keyboard focus) turns the
+// text white and grows a thin orange line from the centre; the current page keeps it in orange.
+const barLink = 'relative flex items-center h-full shrink-0 whitespace-nowrap text-[11.5px] md:text-xs xl:text-[12.5px] font-semibold uppercase tracking-[0.12em] text-white/75 transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:outline-none aria-[current=page]:text-primary after:absolute after:left-0 after:right-[0.12em] after:bottom-2.5 md:after:bottom-[13px] after:h-0.5 after:rounded-full after:bg-primary after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100';
+const contactLabel = 'text-[11px] uppercase tracking-[0.12em] text-white/50 font-semibold';
+const iconRing = 'w-10 h-10 rounded-full flex items-center justify-center border border-white/15 text-primary transition-colors';
 
 const siteURL = Astro.site ?? Astro.url;
 const ogImageURL = new URL('/og-signature.jpg', siteURL).href;
@@ -99,58 +101,53 @@ const ogImageURL = new URL('/og-signature.jpg', siteURL).href;
 </script>
 	</head>
 	<body class="font-sans text-neutral-deep bg-neutral-light antialiased flex flex-col min-h-screen">
-		<header id="site-header" class="group sticky top-0 z-50 w-full shadow-lg shadow-black/10" data-scrolled="false">
+		<header id="site-header" class="group sticky top-0 z-50 w-full shadow-lg shadow-black/20" data-scrolled="false">
 
-			{/* --- Top bar (black): logo + contact + Demos + language + CTA --- */}
-			<div class="bg-brand-black text-white">
-				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 h-16 md:h-[88px] md:group-data-[scrolled=true]:h-16 transition-[height] duration-300">
+			{/* --- Top bar (graphite): logo + contact + language + CTA --- */}
+			<div class="bg-graphite-900 text-white">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 h-16 md:h-[84px] md:group-data-[scrolled=true]:h-16 transition-[height] duration-300">
 					<a href={homeLink} class="shrink-0" aria-label="Signature Home Innovations">
 						<img src="/logo-horizontal-light.png" alt="Signature Home Innovations" width="509" height="120" class="h-9 md:h-12 md:group-data-[scrolled=true]:h-10 w-auto transition-[height] duration-300" />
 					</a>
 
 					<div class="flex items-center gap-2 md:gap-4 xl:gap-5">
 						<a href={PHONE_LINK} class="flex items-center gap-3 group/phone" aria-label={`${callUs}: ${PHONE_DISPLAY}`}>
-							<span class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/15 text-primary group-hover/phone:bg-primary group-hover/phone:text-black transition-colors">
-								<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+							<span class={`${iconRing} group-hover/phone:border-primary/60 group-hover/phone:bg-primary/10`}>
+								<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
 							</span>
 							<span class="hidden lg:flex flex-col leading-tight">
-								<span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">{callUs}</span>
-								<span class="font-bold">{PHONE_DISPLAY}</span>
+								<span class={contactLabel}>{callUs}</span>
+								<span class="text-[15px] font-semibold">{PHONE_DISPLAY}</span>
 							</span>
 						</a>
 
 						<a href={`mailto:${EMAIL}`} class="hidden xl:flex items-center gap-3 group/mail">
-							<span class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/15 text-primary group-hover/mail:bg-primary group-hover/mail:text-black transition-colors">
-								<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+							<span class={`${iconRing} group-hover/mail:border-primary/60 group-hover/mail:bg-primary/10`}>
+								<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
 							</span>
 							<span class="flex flex-col leading-tight">
-								<span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Email</span>
-								<span class="font-bold">{EMAIL}</span>
+								<span class={contactLabel}>Email</span>
+								<span class="text-[15px] font-semibold">{EMAIL}</span>
 							</span>
 						</a>
 
 						<span class="hidden md:block w-px h-8 bg-white/15" aria-hidden="true"></span>
 
-						<a href={demosLink} aria-current={demosActive ? 'page' : undefined} class="hidden md:flex items-center gap-2 text-sm font-bold uppercase tracking-wider hover:text-primary aria-[current=page]:text-primary transition-colors">
-							<svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-							{t('nav.demos')}
-						</a>
-
-						<div class="hidden md:flex text-xs font-bold items-center gap-1.5 border border-white/25 rounded-md px-2 py-1.5">
+						<div class="hidden md:flex text-xs font-bold items-center gap-2 border border-white/15 rounded-full px-3 py-1.5">
 							{lang === 'es' ? (
-								<span class="text-primary cursor-default select-none">ES</span>
+								<span class="text-white cursor-default select-none">ES</span>
 							) : (
-								<a href={esPath} hreflang="es" class="text-white/60 hover:text-primary transition-colors">ES</a>
+								<a href={esPath} hreflang="es" class="text-white/45 hover:text-primary transition-colors">ES</a>
 							)}
-							<span class="text-white/30">|</span>
+							<span class="w-px h-3 bg-white/25" aria-hidden="true"></span>
 							{lang === 'en' ? (
-								<span class="text-primary cursor-default select-none">EN</span>
+								<span class="text-white cursor-default select-none">EN</span>
 							) : (
-								<a href={enPath} hreflang="en" class="text-white/60 hover:text-primary transition-colors">EN</a>
+								<a href={enPath} hreflang="en" class="text-white/45 hover:text-primary transition-colors">EN</a>
 							)}
 						</div>
 
-						<a href={contactLink} class="hidden md:inline-block bg-primary hover:bg-primary-dark text-black px-5 py-2.5 rounded-md font-bold text-sm transition-colors whitespace-nowrap">
+						<a href={contactLink} class="hidden md:inline-block bg-primary hover:bg-primary-dark text-black px-6 py-3 rounded-full font-bold text-sm transition-colors whitespace-nowrap shadow-[0_8px_22px_-8px_rgba(254,134,2,0.65)]">
 							{ctaText}
 						</a>
 
@@ -161,14 +158,14 @@ const ogImageURL = new URL('/og-signature.jpg', siteURL).href;
 				</div>
 			</div>
 
-			{/* --- Services bar (orange): 7 services + About + Contact. Scrolls sideways below 1280px --- */}
-			<nav aria-label={lang === 'es' ? 'Servicios' : 'Services'} class="bg-primary">
+			{/* --- Services bar (graphite, thin orange rule like the logo's): 7 services + About + Contact. Scrolls sideways below 1280px --- */}
+			<nav aria-label={lang === 'es' ? 'Servicios' : 'Services'} class="relative bg-graphite-800 border-t border-white/[0.07] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[linear-gradient(90deg,rgba(254,134,2,0),var(--color-primary)_16%,var(--color-primary)_84%,rgba(254,134,2,0))]">
 				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<ul id="service-bar" class="no-scrollbar relative flex items-center gap-6 xl:gap-0 xl:justify-between h-11 md:h-[52px] overflow-x-auto pr-12 xl:pr-0 [mask-image:linear-gradient(90deg,#000_88%,transparent)] xl:[mask-image:none]">
+					<ul id="service-bar" class="no-scrollbar relative flex items-center gap-6 lg:gap-8 xl:gap-4 xl:justify-between h-11 md:h-[50px] overflow-x-auto pr-12 xl:pr-0 [mask-image:linear-gradient(90deg,#000_88%,transparent)] xl:[mask-image:none]">
 						{navServices.map((item) => (
 							<li class="h-full"><a href={item.href} class={barLink} aria-current={item.active ? 'page' : undefined}>{item.label}</a></li>
 						))}
-						<li class="h-5 w-px bg-black/25 shrink-0" aria-hidden="true"></li>
+						<li class="h-4 w-px bg-white/15 shrink-0" aria-hidden="true"></li>
 						{navPages.map((item) => (
 							<li class="h-full"><a href={item.href} class={barLink} aria-current={item.active ? 'page' : undefined}>{item.label}</a></li>
 						))}
@@ -178,7 +175,7 @@ const ogImageURL = new URL('/og-signature.jpg', siteURL).href;
 		</header>
 
 		{/* --- Mobile menu (full screen) --- */}
-		<div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-black text-white translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col h-dvh w-screen" aria-hidden="true">
+		<div id="mobile-menu" class="fixed inset-0 z-[60] bg-graphite-900 text-white translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col h-dvh w-screen" aria-hidden="true">
 			<div class="flex items-center justify-between h-16 px-4 border-b border-white/10 shrink-0">
 				<img src="/logo-horizontal-light.png" alt="Signature Home Innovations" width="509" height="120" class="h-9 w-auto" />
 				<button id="mobile-menu-close" type="button" class="p-2 text-white hover:text-primary" aria-label={lang === 'es' ? 'Cerrar menú' : 'Close menu'}>
@@ -195,7 +192,6 @@ const ogImageURL = new URL('/og-signature.jpg', siteURL).href;
 				<div class="h-px bg-white/10 mb-6"></div>
 				<ul class="space-y-1 mb-8">
 					<li><a href={homeLink} class="block py-2 text-lg font-semibold text-white/80 hover:text-primary">{t('nav.home')}</a></li>
-					<li><a href={demosLink} class="block py-2 text-lg font-semibold text-white/80 hover:text-primary">{t('nav.demos')}</a></li>
 					<li><a href={aboutLink} class="block py-2 text-lg font-semibold text-white/80 hover:text-primary">{t('nav.about')}</a></li>
 					<li><a href={contactLink} class="block py-2 text-lg font-semibold text-white/80 hover:text-primary">{t('nav.contact')}</a></li>
 				</ul>
